@@ -7,9 +7,9 @@
 3. Set up server OS
 	- Reset/restored laptop.
 	- Flashed USB with the .iso file using balenaEtcher.
-4. Set necessary [[Configurations and Settings|configs and settings]]
+4. Set necessary [[configs and settings|Configurations and Settings]]
 5. Learn about [[Docker]] and Compose
-6. Set up [[Services and Tools|services and other tools]]
+6. Set up [[services and other tools|Services and Tools]]
 	- Pi-Hole
 	- Media streaming
 	- Game (Minecraft) server
