@@ -8,7 +8,7 @@
 	- Reset/restored laptop.
 	- Flashed USB with the .iso file using balenaEtcher.
 4. Set necessary [[Configurations and Settings|configs and settings]]
-5. Learn about [[Docker]] and Compose
+5. Learn about [[Stats]] and Compose
 6. Set up [[Services and Tools|services and other tools]]
 	- Pi-Hole
 	- Media streaming
