@@ -167,7 +167,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 302.5
+    "width": 351.5
   },
   "left-ribbon": {
     "hiddenItems": {
@@ -181,11 +181,11 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "12dea04029c6c67b",
+  "active": "0b4b1b3d8f51fcb3",
   "lastOpenFiles": [
-    "Testing.md",
-    "Services-and-Tools.md",
     "salvation.jpg",
+    "Services-and-Tools.md",
+    "Testing.md",
     "Docker.md",
     "Configuration-and-Settings.md",
     "Home.md"
