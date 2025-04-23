@@ -1,5 +1,4 @@
 ## Setup
-**Not necessarily in order**
 1. Gather hardware components or determine if MacBook can work
 	- The laptop is sufficient.
 2. Choose server distro
