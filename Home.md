@@ -7,9 +7,9 @@
 3. Set up server OS
 	- Reset/restored laptop.
 	- Flashed USB with the .iso file using balenaEtcher.
-4. Set necessary [[configs and settings|Configuration and Settings]]
+4. Set necessary [[Configuration and Settings|configs and settings|]]
 5. Learn about [[Docker]] and Compose
-6. Set up [[services and other tools|Services and Tools]]
+6. Set up [[services and other tools]]
 	- Pi-Hole
 	- Media streaming
 	- Game (Minecraft) server
@@ -26,10 +26,11 @@
 
 ## Stats
 IP address: 192.168.0.100
-Dynamic DNS: Duck DNS - <NAME>.duckdns.org
+Dynamic DNS: Duck DNS - NAME.duckdns.org
 Accessible Services 
 - Immich: port 2283
 - Jellyfin: port 8096
 - Minecraft: port 25565
-- Pi-Hole: (http://)192.168.0.200/admin
-- Webmin: (https://)192.168.0.100:10000
+- Webmin: port 10000
+- Portainer: port 9443
+- Pi-Hole: 192.168.0.200
