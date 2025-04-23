@@ -25,9 +25,9 @@
 9. Open Jellyfin, Immich, Minecraft, and other services to internet
 
 ## Stats
-IP address: 192.168.0.100
-Dynamic DNS: Duck DNS - NAME.duckdns.org
-Accessible Services 
+Server IP address: 192.168.0.100
+Dynamic DNS: Duck DNS (format is NAME.duckdns.org:port)
+Accessible Services
 - Immich: port 2283
 - Jellyfin: port 8096
 - Minecraft: port 25565
