@@ -1,4 +1,25 @@
 ## Setup
+#### Hardware
+**2020 Intel MacBook Pro, 13-inch**
+- Intel Core i5-8257U CPU @ 1.40GHz
+- Iris Plus Graphics 645
+- 16GB RAM
+- Two Thunderbolt 3 ports
+*Reasoning: Broke the screen and it was just lying around, realized a whole new computer isn't necessary for a server!*
+
+**Tenda SG105 Switch**
+- 5x 10/100/1000Mbps RJ45 (aka Ethernet) ports
+- Unmanaged
+*Reasoning: While this isn't absolutely necessary, since I set up the server next to my PC and wanted to connected both to ethernet, this reduces the amount of wires across the house. Also, this was the cheapest option.*
+
+**A bunch of RJ45 cables (rated for at least 1Gbps)**
+- Router <--> Switch
+- Switch <--> Server
+- Switch <--> PC
+- Switch <--> Raspberry Pi (tbd!)
+
+
+
 1. Gather hardware components or determine if MacBook can work
 	- The laptop is sufficient.
 2. Choose server distro
