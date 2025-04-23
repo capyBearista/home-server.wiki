@@ -9,7 +9,7 @@
 	- Flashed USB with the .iso file using balenaEtcher.
 4. Set necessary [[Configuration and Settings|configs and settings|]]
 5. Learn about [[Docker]] and Compose
-6. Set up [[services and other tools]]
+6. Set up [[services and other tools|Services-and-Tools]]
 	- Pi-Hole
 	- Media streaming
 	- Game (Minecraft) server
