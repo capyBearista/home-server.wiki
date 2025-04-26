@@ -54,7 +54,6 @@
 
 
 
-
 8. Gather hardware components or determine if MacBook can work
 	- The laptop is sufficient.
 9. Choose server distro
