@@ -1,5 +1,6 @@
 [
-  "dataview",
+  "obsidian-git",
   "obsidian-kanban",
-  "obsidian-git"
+  "obsidian-tagfolder",
+  "dataview"
 ]

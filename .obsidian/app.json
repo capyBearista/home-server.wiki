@@ -1,3 +1,7 @@
 {
-  "promptDelete": false
+  "showUnsupportedFiles": false,
+  "promptDelete": false,
+  "showLineNumber": true,
+  "autoConvertHtml": true,
+  "alwaysUpdateLinks": true
 }
