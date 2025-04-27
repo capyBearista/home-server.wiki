@@ -50,7 +50,7 @@
 	- This will get you to the boot menu or similar screen where you can navigate to one.
 6. Select the USB drive you just flashed.
 	- This will trigger the installation steps for Ubuntu Server (or whatever you downloaded)!
-7. Proceed as regular...
+7. ...
  
 
 
