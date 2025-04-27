@@ -51,7 +51,7 @@
 6. Select the USB drive you just flashed.
 	- This will trigger the installation steps for Ubuntu Server (or whatever you downloaded)!
 7. Proceed as regular...
-
+ 
 
 
 8. Gather hardware components or determine if MacBook can work
