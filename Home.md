@@ -13,7 +13,7 @@
 **Tenda SG105 Switch**
 - 5x 10/100/1000Mbps RJ45 (aka Ethernet) ports
 - Unmanaged
-<br>*Reasoning: While this isn't absolutely necessary, but since I set up the server next to my PC and wanted to connected both to ethernet, this reduces the amount of wires going across the house. This switch in particular was the cheapest option.*
+<br>*Reasoning: This isn't absolutely necessary, but since I set up the server next to my PC and wanted to connected both to ethernet, this reduces the amount of wires going across the house. This switch in particular was the cheapest option.*
 
 **A bunch of RJ45 cables (rated for at least 1Gbps)**
 - Router <--> Switch
@@ -54,16 +54,10 @@
  
 
 
-8. Gather hardware components or determine if MacBook can work
-	- The laptop is sufficient.
-9. Choose server distro
-	- Chose Ubuntu Server.
-10. Set up server OS
-	- Reset/restored laptop.
-	- Flashed USB with the .iso file using balenaEtcher.
-11. Set necessary [[Configuration and Settings|configs and settings|]]
-12. Learn about [[Docker]] and Compose
-13. Set up [[Services and Tools|services and other tools]]
+
+8. Set necessary [[Configuration and Settings|configs and settings|]]
+9. Learn about [[Docker]] and Compose
+10. Set up [[Services and Tools|services and other tools]]
 	- Pi-Hole
 	- Media streaming
 	- Game (Minecraft) server
@@ -72,11 +66,11 @@
 	- File hosting
 	- File transfer
 	- Dynamic DNS
-14. Determine if I can host a website
+11. Determine if I can host a website
 	- Just going to use GitHub Pages for now.
-15. Harden security
+12. Harden security
 	- Followed suggestions from [imthenachoman/How-To-Secure-A-Linux-Server](https://github.com/imthenachoman/How-To-Secure-A-Linux-Server) and Lynis audit performed on the system itself.
-16. Open Jellyfin, Immich, Minecraft, and other services to internet
+13. Open Jellyfin, Immich, Minecraft, and other services to internet
 
 ## Stats
 Server IP address: 192.168.0.100
