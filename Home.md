@@ -58,7 +58,11 @@
 
 8. Set necessary [[Configuration and Settings|configs and settings|]]
 9. Learn about [[Docker]] and Compose
+<<<<<<< HEAD
 10. Set up [[Services and Tools|services and other tools]]
+=======
+10. Set up [[services and other tools|Services-and-Tools]]
+>>>>>>> origin/master
 	- Pi-Hole
 	- Media streaming
 	- Game (Minecraft) server
