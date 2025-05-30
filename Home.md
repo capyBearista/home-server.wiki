@@ -52,31 +52,11 @@
 	- This will trigger the installation steps for Ubuntu Server (or whatever you downloaded)!
 7. ...
  
-<br>
-<br>
 
 
 8. Set necessary [[Configuration and Settings|configs and settings|]]
 9. Learn about [[Docker]] and Compose
-<<<<<<< HEAD
-<<<<<<< HEAD
 10. Set up [[Services and Tools|services and other tools]]
-=======
-10. Set up [[services and other tools|Services-and-Tools]]
-=======
-10. Set up [[services and other tools|Services-and-Tools]]
-=======
-10. Set up [[Services-and-Tools|services-and-other-tools]]
->>>>>>> origin/master
->>>>>>> origin/master
-	- Pi-Hole
-	- Media streaming
-	- Game (Minecraft) server
-	- Monitoring panel
-	- Photo backup/access
-	- File hosting
-	- File transfer
-	- Dynamic DNS
 11. Determine if I can host a website
 	- Just going to use GitHub Pages for now.
 12. Harden security
