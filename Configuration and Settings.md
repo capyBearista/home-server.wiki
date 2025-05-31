@@ -8,6 +8,9 @@ UUID=CAFC13A1FC13873B /mnt/external_drive ntfs-3g defaults,uid=1000,gid=1000,uma
 proc     /proc     proc     defaults,hidepid=2     0     0
 ```
 #### Setting Static IP
+**...in the router**
+*(Add MAC to DHCP pool...)*
+
 **...within the server**
 Add to or change the contents of the .yaml configuration file located in the /etc/netplan/ directory.
 
@@ -27,6 +30,3 @@ network:
           via: 192.168.0.1
 ```
 - based off available examples at netplan.io/examples
-
-**...in the router**
-*(Add MAC to DHCP pool...)*
