@@ -14,7 +14,7 @@
 8. Run `sudo apt update` and `sudo apt upgrade` to bring all the packages on your all-new system up to date.
 	- `sudo apt update` refreshes the system's list of available software packages from their repositories
 	- `sudo apt upgrade` upgrades installed packages to the latest versions that are available from the repositories
-9. Set necessary [[Configuration and Settings|configs and settings]]
+9. Set necessary [[Configuration and Settings|configs and settings]].
 10. Learn about [[Docker]] and Compose
 11. Set up [[services and other tools|Services-and-Tools]]
 12. Determine if I can host a website
