@@ -1,4 +1,4 @@
-Server IP address on local network: 192.168.0.100
+Server IP on local network: 192.168.0.100
 Dynamic DNS: Duck DNS
 Accessible Services
 - Immich: port 2283

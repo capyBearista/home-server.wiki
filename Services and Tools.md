@@ -1,4 +1,4 @@
-Used [[Docker]] Compose quite heavily.
+Used [[Docker]] Compose quite heavily...
 #### cron
 - backing up /home/ to external drive using rsync
 ```

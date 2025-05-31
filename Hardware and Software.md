@@ -1,5 +1,5 @@
 ### Hardware
-*You don't need top-of-the-line hardware*
+*You don't need top-of-the-line hardware*.
 
 **2020 Intel MacBook Pro, 13-inch**
 - Intel Core i5-8257U CPU @ 1.40GHz
