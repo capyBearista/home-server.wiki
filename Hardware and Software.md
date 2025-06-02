@@ -39,15 +39,6 @@
 - Free and open-source
 <br>*Reasoning: Makes the process of flashing an image onto a USB drive incredibly simple and easy.*
 
-**Docker**
+**Docker (and Compose)**
 
-**Pi-Hole**
-
-**Jellyfin**
-
-**Immich**
-
-**Portainer**
-
-**Minecraft Server**
 
