@@ -41,26 +41,29 @@
 
 ### Steps
 1. Download the OS of your choice's .iso file.
-	- We will be using Ubuntu Server.
-	 [[ubuntu_download.png]]
+	- We will be using Ubuntu Server.  [[ubuntu_download.png]]
 2. Flash your USB using the imaging utility.
-	- This will **WIPE** the USB completely.
-	 [[rufus_flashing.png]]
+	- This will **WIPE** the USB completely. This is what Rufus should look like, if you're using it:  [[rufus_flashing.png]]
 3. **BACK UP** any important files.
 	- We will be starting fresh when installing Ubuntu (as it will be the only OS running 24/7 anyway). All current files will be wiped.
 4. Plug the USB into the to-be server computer and shut it down. 
 5. Turn on the computer while holding the appropriate key (*Option* or *Alt* on Mac, check your PC's specs online for the right key).
-	- This will get you to the boot menu or similar screen where you can navigate to one.
+	- This will get you to the boot menu or similar screen where you can navigate to one. MacOS's boot menu looks like this:  [[macos_bootmenu.png]]
 6. Select the USB drive you just flashed.
-	- This will trigger the installation steps for Ubuntu Server (or whatever you downloaded)!
-7. You can essentially select the default options at this point. Very little input from us is required for our case. Be sure to de-select the "Set up this disk as an LVM group" when you see it, we won't need it. After you enter a name for the server and a username and password, make sure the "Install OpenSSH server" box is checked on the next screen. I skipped installing additional services during this process as well. The installation process will proceed, and you should be all set after a few minutes!
-	- A helpful guide on the installation process! https://www.youtube.com/watch?v=K2m52F0S2w8
-8. Run `sudo apt update` and `sudo apt upgrade` to bring all the packages on your all-new system up to date.
+	- This will trigger the installation for Ubuntu Server (or whatever OS you downloaded)! *For a brief and helpful guide to the installation process, check out this video:* https://www.youtube.com/watch?v=K2m52F0S2w8
+	- You'll get a bunch of messages, similar to those shown here, before you're brought to the installation menu: [[ubuntu_initial_install.png]]
+7. You can essentially select the default options from this point. Very little input from us is required for our case. However...
+	- be sure to de-select the "Set up this disk as an LVM group" when you see it, we won't need it.
+	- after you enter a name for the server and a username and password, make sure the "Install OpenSSH server" box is checked on the next screen. This will allow us to connect to our server remotely (and not need to interface with it physically).
+	- you can skip installing additional services during this process, unless you have a specific one in mind already.
+8. The installation process will proceed, and you should in the OS for real after a few minutes!
+9. Run `sudo apt update` and `sudo apt upgrade` to bring all the packages on your all-new system up to date.
 	- `sudo apt update` refreshes the system's list of available software packages from their repositories
-	- `sudo apt upgrade` upgrades installed packages to the latest versions that are available from the repositories
-9. Set necessary [[configs and settings|Configuration-and-Settings]].
-10. Learn about Docker and Compose
-11. Set up [[services and other tools|Services-and-Tools]]
-12. Harden security
+	- `sudo apt upgrade` upgrades installed packages to the latest versions that are available from said repositories
+
+10. Set necessary [[configs and settings|Configuration-and-Settings]].
+11. Learn about Docker and Compose
+12. Set up [[services and other tools|Services-and-Tools]]
+13. Harden security
 	- Followed suggestions from [imthenachoman/How-To-Secure-A-Linux-Server](https://github.com/imthenachoman/How-To-Secure-A-Linux-Server) and Lynis audit performed on the system itself.
-13. Open Jellyfin, Immich, Minecraft, and other services to internet
+14. Open Jellyfin, Immich, Minecraft, and other services to internet
