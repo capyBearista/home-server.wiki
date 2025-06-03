@@ -1,10 +1,8 @@
 # Table of Contents
-- [[Home]]
-- [[Hardware and Software]]
-- [[Setup Process]]
+1. [[Setup Process]]
 	- [[Setup Process#Hardware|Hardware]]
-	- Software
-	- Setup Process
-- [[Configuration and Settings]]
-- [[Services and Tools]]
-- [[Other Stats]]
+	- [[Setup Process#Software|Software]]
+	- [[Setup Process#Steps|Steps]]
+2. [[Configuration and Settings]]
+3. [[Services and Tools]]
+4. [[Other Stats]]
