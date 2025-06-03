@@ -30,3 +30,5 @@ network:
           via: 192.168.0.1
 ```
 - based off available examples at netplan.io/examples
+
+#### UFW settings...
