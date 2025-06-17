@@ -53,7 +53,7 @@
 	- This will trigger the installation for Ubuntu Server (or whatever OS you downloaded)! *For a brief and helpful guide to the installation process, check out this video:* https://www.youtube.com/watch?v=K2m52F0S2w8
 	- You'll get a bunch of messages, similar to those shown here, before you're brought to the installation menu: [[ubuntu_initial_install.png]]
 7. You can essentially select the default options from this point. Very little input from us is required for our case. However...
-	- be sure to de-select the "Set up this disk as an LVM group" when you see it, we won't need it.
+	- be sure to de-select the "Set up this disk as an LVM group" when you see it; we won't need it.
 	- after you enter a name for the server and a username and password, make sure the "Install OpenSSH server" box is checked on the next screen. This will allow us to connect to our server remotely (and not need to interface with it physically).
 	- you can skip installing additional services during this process, unless you have a specific one in mind already.
 8. The installation process will proceed, and you should in the OS for real after a few minutes!
@@ -61,9 +61,12 @@
 	- `sudo apt update` refreshes the system's list of available software packages from their repositories
 	- `sudo apt upgrade` upgrades installed packages to the latest versions that are available from said repositories
 
-10. Set necessary [[configs and settings|Configuration-and-Settings]].
-11. Learn about Docker and Compose
-12. Set up [[services and other tools|Services-and-Tools]]
-13. Harden security
-	- Followed suggestions from [imthenachoman/How-To-Secure-A-Linux-Server](https://github.com/imthenachoman/How-To-Secure-A-Linux-Server) and Lynis audit performed on the system itself.
-14. Open Jellyfin, Immich, Minecraft, and other services to internet
+> [!Note]
+> Here's where things will start to diverge a bunch if you're planning on doing different things with your server. *Feel free to experiment!*
+
+10. Set up the necessary [[configs and settings|Configuration-and-Settings]].
+11. Learn about containerization and tools such as Docker and Docker Compose.
+12. Set up [[services and other tools|Services-and-Tools]].
+13. Harden your security
+	- I followed a few suggestions from [imthenachoman/How-To-Secure-A-Linux-Server](https://github.com/imthenachoman/How-To-Secure-A-Linux-Server) and ran a Lynis audit on my system, but a lot of these are a bit overkill.
+14. (Optional) Open your services to internet, so you can access them from anywhere!

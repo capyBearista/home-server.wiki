@@ -1,34 +1,34 @@
 Used Docker Compose quite heavily...
-#### cron
+### cron jobs
 - backing up /home/ to external drive using rsync
 ```
 0 5 * * * rsync -aP /home/ /mnt/external_drive/horizon_backup/
 ```
-#### Duck DNS
+### Duck DNS
 - Dynamic DNS service, recommended when your ISP doesn't offer a static IP
-#### Immich
+### Immich
 - Used Docker Compose
 - Media is stored on external drive, databased stored on internal drive
-#### Jellyfin
+### Jellyfin
 - Used Docker Compose
 - Accessible through browser
-#### Minecraft Server
+### Minecraft Server
 - AMP Game Panel unnecessary
 - Used Docker Compose
 - Accessible through Minecraft
-#### Pi-Hole
+### Pi-Hole
 - Used Docker Compose
 - Accessible through browser
 - Set up on IP address: 192.168.0.200
 - Set up as primary DNS (**DHCP**) in router settings
 	- Router is using 1.1.1.1 and 1.0.0.1 as primary and secondary DNS
-#### Rootkit Hunter (rkhunter)
+### Rootkit Hunter (rkhunter)
 - ...
 - ...
-#### Samba
+### Samba
 - ...
 - ...
-#### Webmin
+### Webmin
 - ...
 - ...
 
