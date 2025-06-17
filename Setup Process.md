@@ -7,8 +7,8 @@
 - 16GB RAM
 - 512GB SSD
 - 2x Thunderbolt 3 ports
-- + a USB-C hub - with USB-A, USB-C, HDMI ports
-- + a USB-C to Ethernet adapter
+	- a USB-C hub - with USB-A, USB-C, HDMI ports
+	- a USB-C to Ethernet adapter
 <br>*Reasoning: My previous laptop, with a broken screen and a degraded battery life. It was just lying around until I realized a whole new computer isn't necessary to host a server!*
 
 **Tenda SG105 Switch**
