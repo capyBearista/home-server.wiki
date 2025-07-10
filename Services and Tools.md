@@ -1,16 +1,22 @@
 ### Docker Compose
 *Docker Compose is the backbone of most of my services.*
 
-I use Docker Compose for almost everything—it's just so much easier to manage updates, dependencies, and restarts. If you haven't used it before, it's basically a way to define all your containers and their settings in a single YAML file, then bring them up or down with a single command. Highly recommend learning the basics!
+I use Docker Compose whenever I can—it's just so much easier to manage updates, dependencies, and restarts. If you haven't used it before, it's basically a way to define all your containers and their settings in a single YAML file, then bring them up or down with a single command. Highly recommend learning the basics!
+
+---
 
 ### cron jobs
-- **Backing up /home/ to external drive using rsync**
+*Tasks that run automatically at specified times or intervals.*
 
+Cron jobs are commonly used to automate repetitive tasks like backups, updates, or system maintenance, so you don't have to remember to run them manually.
+
+**Backing up /home/ to external drive using rsync**
+*This gives me peace of mind that my files are safe, even if I forget to do it manually.*
 I set up a simple cron job to back up my home directory every morning at 5AM. Here's the line from my crontab:
 ```
 0 5 * * * rsync -aP /home/ /mnt/external_drive/horizon_backup/
 ```
-*This gives me peace of mind that my files are safe, even if I forget to do it manually.*
+
 
 ### CrowdSec
 *Crowd-sourced security.*
@@ -24,7 +30,6 @@ Duck DNS keeps my server accessible from anywhere, even though my home IP change
 
 ### Immich
 - Used Docker Compose
-- Media is stored on external drive, database stored on internal drive
 
 Immich is my go-to for photo and video backups. I keep the heavy media files on an external HDD, but the database lives on the internal SSD for speed. All managed with Docker Compose, so updates are a breeze.
 
@@ -35,7 +40,6 @@ Immich is my go-to for photo and video backups. I keep the heavy media files on 
 Jellyfin is my media server of choice. Streams movies and shows to any device on my network. I just point it at my media folders and let it do its thing. The web UI is super clean, and again, Docker Compose makes it trivial to manage.
 
 ### Minecraft Server
-- AMP Game Panel unnecessary
 - Used Docker Compose
 - Accessible through Minecraft
 
@@ -45,10 +49,10 @@ I run a Minecraft server for friends and family. No need for fancy panels—just
 - Used Docker Compose
 - Accessible through browser
 - Set up on IP address: 192.168.0.200
-- Set up as primary DNS (**DHCP**) in router settings
-    - Router is using 1.1.1.1 and 1.0.0.1 as primary and secondary DNS
 
 Pi-Hole blocks ads and trackers for my whole network. I gave it a dedicated IP and set it as the main DNS in my router. The web interface is super handy for checking stats or whitelisting domains.
+- Set up as primary DNS (**DHCP**) in router settings
+- Router is using 1.1.1.1 and 1.0.0.1 as primary and secondary DNS
 
 ### Portainer
 *Web UI for Docker management.*
