@@ -11,9 +11,14 @@ I set up a simple cron job to back up my home directory every morning at 5AM. He
 0 5 * * * rsync -aP /home/ /mnt/external_drive/horizon_backup/
 ```
 *This gives me peace of mind that my files are safe, even if I forget to do it manually.*
-	
+
+### CrowdSec
+*Crowd-sourced security.*
+
+CrowdSec is a modern security tool that analyzes logs and detects suspicious activity, like brute-force attacks or port scans. What makes it unique is that it shares anonymized attack information with the community, so everyone benefits from up-to-date threat intelligence. I'm still experimenting with it, but so far it's been a set-and-forget layer of protection—alerts me if something weird is going on, and can automatically block bad actors.
+
 ### Duck DNS
-- *Dynamic DNS service, recommended when your ISP doesn't offer a static IP.*
+*Dynamic DNS service, recommended when your ISP doesn't offer a static IP.*
 
 Duck DNS keeps my server accessible from anywhere, even though my home IP changes from time to time. Super easy to set up, and free!
 
@@ -45,10 +50,15 @@ I run a Minecraft server for friends and family. No need for fancy panels—just
 
 Pi-Hole blocks ads and trackers for my whole network. I gave it a dedicated IP and set it as the main DNS in my router. The web interface is super handy for checking stats or whitelisting domains.
 
+### Portainer
+*Web UI for Docker management.*
+
+Portainer is a lightweight web interface for managing Docker containers. I use it to quickly check which containers are running, view logs, restart services, and even update images—all from my browser. It's especially handy when I don't want to SSH in and type out Docker commands. Setup is as simple as running a Portainer container with Docker Compose.
+
 ### Rootkit Hunter (rkhunter)
 *Security tool for checking for rootkits and suspicious files.*
 
-I run rkhunter every so often to make sure nothing sketchy has made its way onto the server. It's not perfect, but it's a good extra layer.
+Pretty self-explanatory. It's not perfect, but it's a good extra layer. Because I'm paranoid, I have rkhunter set up to run automatically every time I install or update packages with apt. This way, I get an extra check for rootkits whenever the system changes, without having to remember to run it manually.
 
 ### Samba
 *File sharing between Linux, Windows, and Mac.*
@@ -62,8 +72,6 @@ Webmin gives me a web UI for managing the server—user accounts, services, upda
 
 ---
 
-#### Other tools I use (but not as services):
-- **Portainer**: For managing Docker containers with a web UI. Makes it easy to see what's running and restart things if needed.
-- **CrowdSec**: Crowd-sourced security tool. Still experimenting with this one.
+#### Other tools I use:
 - **Neofetch**: Just for fun—shows system info in the terminal.
 - **htop**: For checking resource usage. (I think this is included by default on most distros.)
