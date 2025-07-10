@@ -17,7 +17,6 @@ I set up a simple cron job to back up my home directory every morning at 5AM. He
 0 5 * * * rsync -aP /home/ /mnt/external_drive/horizon_backup/
 ```
 
-
 ### CrowdSec
 *Crowd-sourced security.*
 
@@ -29,23 +28,28 @@ CrowdSec is a modern security tool that analyzes logs and detects suspicious act
 Duck DNS keeps my server accessible from anywhere, even though my home IP changes from time to time. Super easy to set up, and free!
 
 ### Immich
+*Self-hosted photo and video backup solution.*
 - Used Docker Compose
+- Accessible through browser and mobile app
 
 Immich is my go-to for photo and video backups. I keep the heavy media files on an external HDD, but the database lives on the internal SSD for speed. All managed with Docker Compose, so updates are a breeze.
 
 ### Jellyfin
+*Open-source media server for streaming movies and TV shows.*
 - Used Docker Compose
 - Accessible through browser
 
 Jellyfin is my media server of choice. Streams movies and shows to any device on my network. I just point it at my media folders and let it do its thing. The web UI is super clean, and again, Docker Compose makes it trivial to manage.
 
 ### Minecraft Server
+*It's Minecraft.*
 - Used Docker Compose
 - Accessible through Minecraft
 
 I run a Minecraft server for friends and family. No need for fancy panels—just a Compose file and a couple of ports forwarded. Works great, and I can spin it up or down as needed.
 
 ### Pi-Hole
+*Network-wide ad and tracker blocker.*
 - Used Docker Compose
 - Accessible through browser
 - Set up on IP address: 192.168.0.200
