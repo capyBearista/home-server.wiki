@@ -18,11 +18,25 @@ proc     /proc     proc     defaults,hidepid=2     0     0
 Then remount /proc with `sudo mount -o remount /proc` for the change to take effect immediately.
 
 ### Setting a static IP
-Setting a static IP for your server is quite an important step! I had 192.168.0.100 free, so I decided to allocate it to my server!
-**...in the router**
-*(Add MAC to DHCP pool...)*
+Setting a static IP for your server is quite an extremely important step! I had 192.168.0.100 free, so I decided to allocate it to my server.
 
-**...within the server**
+**Via router configuration (Recommended)**
+Assign your server a static IP via your router (the most reliable way for home networks), you need to add your server's MAC address to the router's DHCP reservation or static lease table. This tells the router to always give your server the same IP address.
+
+1. **Find your server's MAC address:**  
+   On your server, run `ip link` or `ifconfig` and look for a line like `link/ether 00:11:22:33:44:55`. That's your server's MAC address.
+2. **Log in to your router's admin interface:**  
+   This is usually done by entering your router's IP (often `192.168.0.1`) into a web browser.
+3. **Locate the DHCP or LAN settings:**  
+   Look for a section called "DHCP Reservation," "Static Leases," or similar.
+4. **Add a new reservation:**  
+   Enter your server's MAC address and the IP address you want to assign (e.g., `192.168.0.100`). Save or apply the changes.
+5. **Reboot your server or renew its DHCP lease:**  
+   This ensures it receives the new static IP from the router.
+
+*This method ensures your server always gets the same IP, even after reboots or power outages, and avoids potential conflicts with other devices on your network.*
+
+**Via server configuration**
 Add to or change the contents of the .yaml configuration file located in the /etc/netplan/ directory.
 
 For me, I had to edit a file named `50-cloud-init.yaml` as I am using "networkd" (as opposed to "NetworkManager" as the renderer...).
@@ -42,7 +56,24 @@ network:
 ```
 - based off available examples at netplan.io/examples
 
-### Setting up the firewall (UFW)
+### Switching default editor to nano
+If you're new to Linux, you might be confused as to how to navigate the default editor, Vim. Don't get me wrong; it's powerful, but it can be confusing if you haven't used it before. I recommend switching your default editor to nano, which is much more beginner-friendly.
+
+To set nano as your default editor, run:
+```
+sudo update-alternatives --config editor
+```
+You'll see a list of available editors. Enter the number for nano and press Enter.
+
+Alternatively, you can set it just for your user by adding this to your `~/.bashrc` or `~/.profile`:
+```
+export EDITOR=nano
+```
+Then reload your shell or log out and back in.
+
+*Now, whenever you run commands like `sudo crontab -e` or `git commit`, you'll get nano instead of Vim!*
+
+### Setting up the firewall
 UFW (Uncomplicated Firewall) is a simple way to manage firewall rules on Ubuntu. It helps you control which network traffic is allowed in and out of your server.
 
 To get started, enable UFW:
