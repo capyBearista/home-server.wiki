@@ -11,7 +11,7 @@ I use Docker Compose whenever I can—it's just so much easier to manage updates
 Cron jobs are commonly used to automate repetitive tasks like backups, updates, or system maintenance, so you don't have to remember to run them manually.
 
 **Backing up /home/ to external drive using rsync**
-*This gives me peace of mind that my files are safe, even if I forget to do it manually.*
+<br>*This gives me peace of mind that my files are safe, even if I forget to do it manually.*
 I set up a simple cron job to back up my home directory every morning at 5AM. Here's the line from my crontab:
 ```
 0 5 * * * rsync -aP /home/ /mnt/external_drive/horizon_backup/
