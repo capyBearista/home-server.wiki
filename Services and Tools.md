@@ -165,5 +165,8 @@ Webmin gives me a web UI for managing the server—user accounts, services, upda
 ---
 
 #### Other tools I use:
-- **Neofetch**: Just for fun—shows system info in the terminal.
-- **htop**: For checking resource usage. (I think this is included by default on most distros.)
+- **neofetch**: Just for fun. Shows system info in the terminal with cool ASCII art.
+- **lolcat**: Make your terminal output RGB because more colors = better.
+- **figlet**: Generates large ASCII art text banners in your terminal.
+- **cmatrix**: Displays a "Matrix"-style rain animation in your terminal so you can look like a real hacker.
+- **btop**: A modern, colorful resource monitor that looks waaay cooler than htop.
