@@ -1,11 +1,10 @@
-### Docker Compose
+## Docker Compose
 *Docker Compose is the backbone of most of my services.*
 
 I use Docker Compose whenever I can—it's just so much easier to manage updates, dependencies, and restarts. If you haven't used it before, it's basically a way to define all your containers and their settings in a single YAML file, then bring them up or down with a single command. Highly recommend learning the basics!
 
 ---
-
-### cron jobs
+## cron jobs
 *Tasks that run automatically at specified times or intervals.*
 
 Cron jobs are commonly used to automate repetitive tasks like backups, updates, or system maintenance, so you don't have to remember to run them manually.
@@ -17,7 +16,7 @@ I set up a simple cron job to back up my home directory every morning at 5AM. He
 0 5 * * * rsync -aP /home/ /mnt/external_drive/horizon_backup/
 ```
 
-### CrowdSec
+## CrowdSec
 *Crowd-sourced security.*
 
 CrowdSec is a modern security tool that analyzes logs and detects suspicious activity, like brute-force attacks or port scans. What makes it unique is that it shares anonymized attack information with the community, so everyone benefits from up-to-date threat intelligence. I'm still experimenting with it, but so far it's been a set-and-forget layer of protection—alerts me if something weird is going on, and can automatically block bad actors.
@@ -29,7 +28,7 @@ CrowdSec is a modern security tool that analyzes logs and detects suspicious act
 4. (Optional) Install the firewall bouncer: `sudo apt install crowdsec-firewall-bouncer-iptables`
 5. Check the dashboard: `sudo cscli dashboard setup` (or use the web UI if enabled).
 
-### Duck DNS
+## Duck DNS
 *Dynamic DNS service, recommended when your ISP doesn't offer a static IP.*
 
 Duck DNS keeps my server accessible from anywhere, even though my home IP changes from time to time. Super easy to set up, and free!
@@ -58,7 +57,7 @@ echo url="https://www.duckdns.org/update?domains=exampledomain&token=a7c4d0ad-11
 10. Test the script: `./duck.sh`
 11. Check if the attempt was successful: `cat duck.log` (OK if success, KO if not)
 
-### Immich
+## Immich
 *Self-hosted photo and video backup solution.*
 - Used Docker Compose
 - Accessible through browser and mobile app
@@ -72,7 +71,7 @@ Immich is my go-to for photo and video backups. I keep the heavy media files on 
 4. Run `docker compose up -d` in the directory.
 5. Access Immich via browser at `http://<server-ip>:2283` or mobile app and create your user account.
 
-### Jellyfin
+## Jellyfin
 *Open-source media server for streaming movies and TV shows.*
 - Used Docker Compose
 - Accessible through browser
@@ -86,7 +85,7 @@ Jellyfin is my media server of choice. Streams movies and shows to any device on
 4. Run `docker compose up -d`.
 5. Visit `http://<server-ip>:8096` to complete setup.
 
-### Minecraft Server
+## Minecraft Server
 *It's Minecraft.*
 - Used Docker Compose
 - Accessible through Minecraft
@@ -99,7 +98,7 @@ I run a Minecraft server for friends and family. No need for fancy panels—just
 3. Run `docker compose up -d`.
 4. Connect from Minecraft using your server's IP and port.
 
-### Pi-Hole
+## Pi-Hole
 *Network-wide ad and tracker blocker.*
 - Used Docker Compose
 - Accessible through browser
@@ -118,7 +117,7 @@ Pi-Hole blocks ads and trackers for my whole network. I gave it a dedicated IP a
 6. Set your router's DNS to point to the Pi-Hole IP.
 7. Access Pi-Hole at `<the-static-ip-you-just-set>/admin` for further configuration.
 
-### Portainer
+## Portainer
 *Web UI for Docker management.*
 
 Portainer is a lightweight web interface for managing Docker containers. I use it to quickly check which containers are running, view logs, restart services, and even update images—all from my browser. It's especially handy when I don't want to SSH in and type out Docker commands. Setup is as simple as running a Portainer container with Docker Compose.
@@ -130,7 +129,7 @@ Portainer is a lightweight web interface for managing Docker containers. I use i
 4. Run `docker compose up -d`.
 5. Access Portainer at `https://<server-ip>:9443` and create your admin user.
 
-### Rootkit Hunter (rkhunter)
+## Rootkit Hunter (rkhunter)
 *Security tool for checking for rootkits and suspicious files.*
 
 Pretty self-explanatory. It's not perfect, but it's a good extra layer. Because I'm paranoid, I have rkhunter set up to run automatically every time I install or update packages with apt. This way, I get an extra check for rootkits whenever the system changes, without having to remember to run it manually.
@@ -140,7 +139,7 @@ Pretty self-explanatory. It's not perfect, but it's a good extra layer. Because 
 2. Run a scan: `sudo rkhunter --check`
 3. (Optional) Set up a cron job or hook to run after apt updates.
 
-### Samba
+## Samba
 *File sharing between Linux, Windows, and Mac.*
 
 Samba lets me share folders from the server to any device on my network. Super useful for moving files around or backing up from other computers.
@@ -152,7 +151,7 @@ Samba lets me share folders from the server to any device on my network. Super u
 4. Restart Samba: `sudo systemctl restart smbd`
 5. Access shares from other devices using the server's IP.
 
-### Webmin
+## Webmin
 *Web-based system administration.*
 
 Webmin gives me a web UI for managing the server—user accounts, services, updates, and more. I don't use it every day, but it's nice to have for quick changes.

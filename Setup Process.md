@@ -1,4 +1,4 @@
-### Hardware
+## Hardware
 *You don't need top-of-the-line hardware*...
 
 **2020 Intel MacBook Pro, 13-inch**
@@ -28,7 +28,7 @@
 
 **USB Flash Drive** (required during setup)
 - Anything at least 4GB in size should work
-### Software
+## Software
 [**Ubuntu Server**](https://ubuntu.com/download/server)
 - Ubuntu 24.04.2 LTS — codename: noble
 - System requirements can be found [here](https://documentation.ubuntu.com/server/reference/installation/system-requirements/#system-requirements)
@@ -39,7 +39,7 @@
 - Free and open-source
 <br>*Reasoning: Makes the process of flashing an image onto a USB drive incredibly simple and easy.*
 
-### Steps
+## Steps
 1. Download the OS of your choice's .iso file.
 	- We will be using Ubuntu Server.  [[ubuntu_download.png]]
 2. Flash your USB using the imaging utility.
