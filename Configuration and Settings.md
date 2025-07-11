@@ -56,7 +56,7 @@ network:
 ```
 - based off available examples at netplan.io/examples
 
-### Switching default editor to nano
+### Switching the default editor to nano
 If you're new to Linux, you might be confused as to how to navigate the default editor, Vim. Don't get me wrong; it's powerful, but it can be confusing if you haven't used it before. I recommend switching your default editor to nano, which is much more beginner-friendly.
 
 To set nano as your default editor, run:
