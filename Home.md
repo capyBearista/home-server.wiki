@@ -10,6 +10,9 @@ In pursuit of these goals, this home server project has been extremely rewarding
 ## Do you need experience?
 **No.** I began this project off the heels of my first ever networking class in undergrad, but the information you need to get started is all very surface-level. Don't be intimidated by "Linux" or "Bash" or the dreaded Vim editor. You'll learn as you go 😁
 
+## Do you need fancy hardware?
+**Absolutely not.** This whole thing started because I wanted to put a neglected, old laptop to use. You could run a home server off a  smart fridge if you really wanted.
+
 ## What you'll find here
 - **Setup Process:** From hardware selection to OS installation, a walkthrough of how I got started.
 - **Configuration & Settings:** Details on mounting drives, securing the system, networking, and more.
