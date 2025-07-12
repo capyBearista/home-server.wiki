@@ -9,7 +9,7 @@
 - 2x Thunderbolt 3 ports
 	- a USB-C hub - with USB-A, USB-C, HDMI ports
 	- a USB-C to Ethernet adapter
-<br>*Reasoning: My previous laptop, with a broken screen and a degraded battery life. It was just lying around until I realized a whole new computer isn't necessary to host a server!*
+<br>*Reasoning: My previous laptop, with a broken screen and a degraded battery life. Luckily, you don't need either to run a perfectly functional server!
 
 **Tenda SG105 Switch**
 - 5x 10/100/1000Mbps RJ45 (aka Ethernet) ports
