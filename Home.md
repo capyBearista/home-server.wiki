@@ -13,6 +13,7 @@ Welcome! This wiki documents my journey building, configuring, and running a hom
 - [[Setup Process|Setup-Process]]
 - [[Configuration & Settings|Configuration-and-Settings]]
 - [[Services & Tools|Services-and-Tools]]
+- [[Challenges]]
 - [[Other Stats|Other-Stats]]
 
 > [!TIP]
