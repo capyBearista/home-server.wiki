@@ -49,7 +49,7 @@
 	- [[Home Assistant|Smart-Home#Home-Assistant]]
 	- [[The ZimaBoard|Smart-Home#The-ZimaBoard]]
 	- [[Z-Wave|Smart-Home#Z-Wave]]
-	- [[Eufy Security|Smart-Home#Eufy-Security]]
+	- [[Security Devices|Smart-Home#Security-Devices]]
 	- [[Add-ons|Smart-Home#Add-ons]]
 8. [[Challenges|Challenges]]
 	- [[Hardware Hiccups|Challenges#Hardware-Hiccups]]

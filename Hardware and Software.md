@@ -5,7 +5,7 @@ What started as a single laptop has grown a little over time. Here's everything 
 
 #### The Original Server
 
-**2020 Intel MacBook Pro, 13-inch** — `horizon`
+**2020 Intel MacBook Pro, 13-inch**—`horizon`
 - Intel Core i5-8257U CPU @ 1.40GHz
 - Iris Plus Graphics 645
 - 16GB RAM
@@ -32,7 +32,7 @@ What started as a single laptop has grown a little over time. Here's everything 
 <br>*Reasoning: This isn't absolutely necessary, but since I set up the server next to my PC and wanted to connected both to ethernet, this reduces the amount of wires going across the house. This switch in particular was the cheapest option.*
 
 **Netgear Nighthawk AX5200 (RAX48)**
-- Previous main router — role TBD
+- Previous main router—role TBD
 <br>*Reasoning: Kept around as a potential "dumb" switch, or might become a dedicated wireless network for VR wireless gaming.*
 
 **A bunch of RJ45 cables (rated for at least 1Gbps)**
@@ -42,7 +42,7 @@ What started as a single laptop has grown a little over time. Here's everything 
 
 #### Newer Additions
 
-**UGREEN NASync DXP2800** — `ZeroDawn`
+**UGREEN NASync DXP2800**—`ZeroDawn`
 - Intel N100 CPU
 - 8GB DDR5 RAM
 - 2x SATA drive bays, 2x M.2 SSD slots
@@ -51,7 +51,7 @@ What started as a single laptop has grown a little over time. Here's everything 
 - OS: UGOS
 <br>*Reasoning: I wanted proper network storage and a dedicated place for Jellyfin eventually. The DXP2800 is compact, affordable, and packs a surprisingly capable CPU for a NAS.*
 
-**ZimaBoard 232** — `homeassistant`
+**ZimaBoard 232**—`homeassistant`
 - Intel Celeron N3350 @ 1.10GHz
 - ~1.8 GB RAM
 - 32GB eMMC (HAOS boot partitions)
@@ -61,12 +61,12 @@ What started as a single laptop has grown a little over time. Here's everything 
 
 **Zooz 800 Z-Wave Stick**
 - USB Z-Wave controller for Home Assistant
-<br>*Reasoning: Z-Wave is great for home automation — it doesn't use Wi-Fi (so no network congestion), has great range, and the devices are super reliable.*
+<br>*Reasoning: Z-Wave is great for home automation—it doesn't use Wi-Fi (so no network congestion), has great range, and the devices are super reliable.*
 
-**Raspberry Pi 4B** — `car-spi`
+**Raspberry Pi 4B**—`car-spi`
 - Future ML project (car model identification)
 - Currently sitting idle at the house
-<br>*Reasoning: A fun project for later — building a small ML model to identify car makes and models. The Pi is perfect for lightweight inference at the edge.*
+<br>*Reasoning: A fun project for later—building a small ML model to identify car makes and models. The Pi is perfect for lightweight inference at the edge.*
 
 #### Other
 
@@ -75,7 +75,7 @@ What started as a single laptop has grown a little over time. Here's everything 
 
 ### Software
 [**Ubuntu Server**](https://ubuntu.com/download/server)
-- Ubuntu 24.04 LTS — codename: noble
+- Ubuntu 24.04 LTS—codename: noble
 - System requirements can be found [here](https://documentation.ubuntu.com/server/reference/installation/system-requirements/#system-requirements)
 <br>*Reasoning: Ubuntu was pretty much the only distro/name I knew about when I started this project, and the Server version seemed reputable. The LTS version in particular is guaranteed five years of security and maintenance updates for free. It's pretty easy to set up. **Desktop versions of Linux work too;** they just take up a little more space.*
 
@@ -85,13 +85,13 @@ What started as a single laptop has grown a little over time. Here's everything 
 <br>*Reasoning: Makes the process of flashing an image onto a USB drive incredibly simple and easy.*
 
 **Docker (and Compose)**
-- The backbone of most services — see [[Services and Tools]]
+- The backbone of most services—see [[Services and Tools]]
 
 **Tailscale**
-- Mesh VPN that connects all my devices across sites — see [[Networking and Remote Access]]
+- Mesh VPN that connects all my devices across sites—see [[Networking and Remote Access]]
 
 **CrowdSec**
-- Crowd-sourced IDS/IPS for monitoring and blocking threats — see [[Services and Tools]]
+- Crowd-sourced IDS/IPS for monitoring and blocking threats—see [[Services and Tools]]
 
 **Home Assistant OS**
-- Runs on the ZimaBoard as a dedicated smart home hub — see [[Smart Home]]
+- Runs on the ZimaBoard as a dedicated smart home hub—see [[Smart Home]]

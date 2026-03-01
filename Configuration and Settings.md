@@ -134,7 +134,7 @@ sudo ufw deny 25/tcp
 
 *Always double-check your rules before enabling UFW, especially if you're connected over SSH!*
 
-I also use **CrowdSec** alongside UFW for active threat detection and blocking — see [[Services and Tools#CrowdSec]].
+I also use **CrowdSec** alongside UFW for active threat detection and blocking—see [[Services and Tools#CrowdSec]].
 
 ### Systemd Timers
 Systemd timers are a modern alternative to cron jobs for scheduling tasks. They're built into systemd (which Ubuntu uses), give you better logging, and can handle dependencies and failure recovery.

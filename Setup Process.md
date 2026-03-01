@@ -1,7 +1,7 @@
 ## Hardware
 *You don't need top-of-the-line hardware*...
 
-> **Note:** This page covers the original setup of `horizon`, my primary server (a repurposed MacBook Pro). The ZimaBoard running Home Assistant and the UGREEN NAS came later — you can read about those on the [[Smart Home]] and [[Services and Tools]] pages.
+> **Note:** This page covers the original setup of `horizon`, my primary server (a repurposed MacBook Pro). The ZimaBoard running Home Assistant and the UGREEN NAS came later—you can read about those on the [[Smart Home]] and [[Services and Tools]] pages.
 
 **2020 Intel MacBook Pro, 13-inch**
 - Intel Core i5-8257U CPU @ 1.40GHz
@@ -32,7 +32,7 @@
 - Anything at least 4GB in size should work
 ## Software
 [**Ubuntu Server**](https://ubuntu.com/download/server)
-- Ubuntu 24.04 LTS — codename: noble
+- Ubuntu 24.04 LTS—codename: noble
 - System requirements can be found [here](https://documentation.ubuntu.com/server/reference/installation/system-requirements/#system-requirements)
 <br>*Reasoning: Ubuntu was pretty much the only distro/name I knew about when I started this project, and the Server version seemed reputable. The LTS version in particular is guaranteed five years of security and maintenance updates for free. It's pretty easy to set up. **Desktop versions of Linux work too;** they just take up a little more space.*
 

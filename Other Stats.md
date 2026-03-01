@@ -15,7 +15,7 @@
     ```
 
 ## Network Stats
-- **LAN IP:** `10.0.0.20/22` (static — see [[Configuration and Settings#Setting-a-static-IP]])
+- **LAN IP:** `10.0.0.20/22` (static—see [[Configuration and Settings#Setting-a-static-IP]])
 - **Tailscale IP:** `100.x.x.x` (see [[Networking and Remote Access#Tailscale]])
 - **Speed:** Gigabit Ethernet (wired)
 - **Data usage:** Use `vnstat` or your router's UI to track total upload/download.
@@ -44,7 +44,7 @@
 <br>*It's important to know what ports are already in use to prevent conflicts between services when setting them up!*
 
 ## Backup Status
-- **Paperless-ngx:** Daily backup via systemd timer — rsyncs the data volume and dumps the database to the external drive. Keeps 7 days of SQL backups.
+- **Paperless-ngx:** Daily backup via systemd timer—rsyncs the data volume and dumps the database to the external drive. Keeps 7 days of SQL backups.
 - **Git backup:** Daily cron job (5AM) commits and pushes changes in the home directory to a private GitHub repo.
 - **Backrest:** Manages backups of the home directory to the external drive. A pre-backup script dumps all databases (Paperless, Immich, NPMplus, Tandoor) to SQL files first.
 - **Backup location:** `/mnt/external_drive/` (external USB HDD)
@@ -60,4 +60,4 @@
 
 ---
 
-*For more detailed monitoring, check out Webmin, Portainer, and Uptime Kuma — all accessible from the LAN.*
+*For more detailed monitoring, check out Webmin, Portainer, and Uptime Kuma—all accessible from the LAN.*

@@ -1,8 +1,8 @@
-This page covers all the networking bits that keep the homelab accessible — from the local network setup to how I reach my services from anywhere in the world.
+This page covers all the networking bits that keep the homelab accessible—from the local network setup to how I reach my services from anywhere in the world.
 
 ## Network Topology
 
-The homelab lives on a flat network at SITE-S (the house). No VLANs — just a simple setup that works.
+The homelab lives on a flat network at SITE-S (the house). No VLANs—just a simple setup that works.
 
 **Router:** TP-Link Deco BE11000 (3-node mesh)
 - Main node upstairs (connected to modem)
@@ -25,7 +25,7 @@ All three are on wired Ethernet for reliability. Everything else (cameras, smart
 ## Tailscale
 *Access your stuff from anywhere without opening ports.*
 
-Tailscale is a mesh VPN built on WireGuard. It creates a secure, encrypted network between all your devices — no matter where they are. Each device gets a stable `100.x.x.x` IP that works from anywhere.
+Tailscale is a mesh VPN built on WireGuard. It creates a secure, encrypted network between all your devices—no matter where they are. Each device gets a stable `100.x.x.x` IP that works from anywhere.
 
 I use Tailscale to:
 - SSH into `horizon` from my laptop when I'm away from home
@@ -50,18 +50,18 @@ curl -fsSL https://tailscale.com/install.sh | sh
 sudo tailscale up
 ```
 
-On Home Assistant, Tailscale runs as an add-on — same idea, just a couple of clicks in the add-on store.
+On Home Assistant, Tailscale runs as an add-on—same idea, just a couple of clicks in the add-on store.
 
 ---
 
 ## DuckDNS & Dynamic DNS
 *So you can reach your server even when your ISP changes your IP.*
 
-Most home internet connections get a *dynamic* public IP — it changes occasionally, which means if you're trying to reach your server from outside your network, the address you had yesterday might not work tomorrow.
+Most home internet connections get a *dynamic* public IP—it changes occasionally, which means if you're trying to reach your server from outside your network, the address you had yesterday might not work tomorrow.
 
 DuckDNS is a free dynamic DNS service that gives you a subdomain (like `yourdomain.duckdns.org`) and keeps it pointed at your current public IP. A tiny script runs every 5 minutes on the server to update it.
 
-This is what makes the reverse proxy URLs (like `https://jellyfin.yourdomain.duckdns.org`) work from anywhere — the DNS always resolves to the right IP.
+This is what makes the reverse proxy URLs (like `https://jellyfin.yourdomain.duckdns.org`) work from anywhere—the DNS always resolves to the right IP.
 
 *Full setup steps are on the [[Services and Tools#Duck-DNS]] page.*
 
@@ -107,14 +107,14 @@ For the reverse proxy to work, and for some services that need direct access (li
 | 25566 | TCP | Minecraft Bedrock | Bedrock via Geyser |
 | 19132 | UDP | Minecraft Bedrock | Bedrock native protocol |
 
-Everything else (Portainer, Uptime Kuma, Syncthing, Webmin, etc.) is *not* port-forwarded — accessible only on the LAN or via Tailscale. No need to expose management tools to the internet.
+Everything else (Portainer, Uptime Kuma, Syncthing, Webmin, etc.) is *not* port-forwarded—accessible only on the LAN or via Tailscale. No need to expose management tools to the internet.
 
 ---
 
 ## DNS
 *Network-wide ad blocking and custom DNS.*
 
-**AdGuard Home** runs on the `homeassistant` ZimaBoard as a Home Assistant add-on. It serves as the network's DNS server, blocking ads and trackers for every device on the network — no client-side setup needed.
+**AdGuard Home** runs on the `homeassistant` ZimaBoard as a Home Assistant add-on. It serves as the network's DNS server, blocking ads and trackers for every device on the network—no client-side setup needed.
 
 This replaced Pi-Hole, which I used to run as a Docker container on `horizon`. AdGuard Home was stupid easy to set up as a Home Assistant add-on, and having DNS on a separate box from the main server felt cleaner. One fewer container to manage on `horizon`.
 

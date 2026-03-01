@@ -26,29 +26,29 @@ Cron jobs are commonly used to automate repetitive tasks like backups, updates, 
 */5 * * * * ~/duckdns/duck.sh >/dev/null 2>&1
 ```
 
-*For anything beyond simple scheduled tasks, I've mostly moved to **systemd timers** — see [[Configuration and Settings#Systemd-Timers]].*
+*For anything beyond simple scheduled tasks, I've mostly moved to **systemd timers**—see [[Configuration and Settings#Systemd-Timers]].*
 
 ---
 ## CrowdSec
-*Crowd-sourced security — like a neighborhood watch for your server.*
+*Crowd-sourced security—like a neighborhood watch for your server.*
 
 CrowdSec is a modern security tool that analyzes logs and detects suspicious activity, like brute-force attacks or port scans. What makes it unique is that it shares anonymized attack information with the community, so everyone benefits from up-to-date threat intelligence.
 
 I've gotten a lot more mileage out of it since the early days. Here's what it monitors now:
 - **SSH login attempts** via the systemd journal
-- **NPMplus (reverse proxy) access logs** — catches web-based attacks
-- **iptables bouncer** — automatically blocks bad IPs at the firewall level
-- **NPMplus Lua bouncer** — blocks bad actors directly at the reverse proxy before they even reach a service
-- **Hub auto-updates** — a daily systemd timer keeps the threat intelligence collections up to date
+- **NPMplus (reverse proxy) access logs**—catches web-based attacks
+- **iptables bouncer**—automatically blocks bad IPs at the firewall level
+- **NPMplus Lua bouncer**—blocks bad actors directly at the reverse proxy before they even reach a service
+- **Hub auto-updates**—a daily systemd timer keeps the threat intelligence collections up to date
 
-It replaced fail2ban for me — same idea, but more modern and community-driven.
+It replaced fail2ban for me—same idea, but more modern and community-driven.
 
 **Setup steps:**
 1. Install CrowdSec repo: `curl -s https://packagecloud.io/install/repositories/crowdsec/crowdsec/script.deb.sh | sudo bash`
 2. Install CrowdSec: `sudo apt install crowdsec`
 3. Follow the prompts to set up the agent.
 4. Install the firewall bouncer: `sudo apt install crowdsec-firewall-bouncer-iptables`
-5. (Optional) Set up the NPMplus Lua bouncer — see the example config in the [repo](https://github.com/your-username/home-server).
+5. (Optional) Set up the NPMplus Lua bouncer—see the example config in the [repo](https://github.com/your-username/home-server).
 6. Check decisions and alerts: `sudo cscli decisions list` and `sudo cscli alerts list`
 
 ---
@@ -119,7 +119,7 @@ Jellyfin is my media server of choice. Streams movies and shows to any device on
 - Used Docker Compose
 - Accessible through Minecraft
 
-I actually run two Minecraft servers — a **Java** edition and a **Bedrock** edition. Both use the excellent `itzg/minecraft-server` image with Fabric and a whole pile of Modrinth mods.
+I actually run two Minecraft servers—a **Java** edition and a **Bedrock** edition. Both use the excellent `itzg/minecraft-server` image with Fabric and a whole pile of Modrinth mods.
 
 The Bedrock server uses **Geyser** and **Floodgate** to allow Bedrock (mobile/console) players to join the Java server. The Java server is the main one with the OG world.
 
@@ -129,11 +129,11 @@ The Bedrock server uses **Geyser** and **Floodgate** to allow Bedrock (mobile/co
 3. Run `docker compose up -d`.
 4. Connect from Minecraft using your server's IP and port.
 
-*Both compose files are available in the [repo](https://github.com/your-username/home-server) — `minecraft-docker-compose.yml` (Java) and `minecraft-bedrock-docker-compose.yml` (Bedrock).*
+*Both compose files are available in the [repo](https://github.com/your-username/home-server)—`minecraft-docker-compose.yml` (Java) and `minecraft-bedrock-docker-compose.yml` (Bedrock).*
 
 ---
 ## NPMplus
-*Reverse proxy and SSL termination — one entry point for all your services.*
+*Reverse proxy and SSL termination—one entry point for all your services.*
 
 NPMplus is a fork of Nginx Proxy Manager with some nice extras. It sits in front of all my web-facing services, handles SSL certificates (via Let's Encrypt), and routes traffic to the right container based on subdomain. So instead of remembering `http://10.0.0.20:8096`, I just go to `https://jellyfin.yourdomain.duckdns.org`.
 
@@ -143,14 +143,14 @@ It also integrates with CrowdSec via a Lua bouncer, which means bad actors get b
 1. Use the compose file from the [repo](https://github.com/your-username/home-server) (`npmplus-docker-compose.yml`).
 2. Run `docker compose up -d`.
 3. Access the admin panel at `http://<server-ip>:81`.
-4. Add proxy hosts for each service — set the subdomain, forwarding address/port, and enable SSL.
+4. Add proxy hosts for each service—set the subdomain, forwarding address/port, and enable SSL.
 5. Make sure ports 80 and 443 are forwarded on your router.
 
 *For more on how the reverse proxy fits into the network, see [[Networking and Remote Access#Reverse-Proxy-NPMplus]].*
 
 ---
 ## Paperless-ngx
-*Scan it, OCR it, organize it, search it — document management done right.*
+*Scan it, OCR it, organize it, search it—document management done right.*
 
 Paperless-ngx is a document management system that takes your scanned documents (receipts, bills, letters, whatever), runs OCR on them, and makes everything searchable and organized. It uses Postgres for the database, Gotenberg and Tika for document processing, and Redis as a message broker.
 
@@ -158,13 +158,13 @@ I back it up daily using a systemd timer that rsyncs the data volume and dumps t
 
 **Setup steps:**
 1. Use the compose file from the [repo](https://github.com/your-username/home-server) (`paperless-docker-compose.yml`).
-2. Create a `docker-compose.env` file with your settings (admin user, secret key, etc.) — see the [Paperless-ngx docs](https://docs.paperless-ngx.com/configuration/).
+2. Create a `docker-compose.env` file with your settings (admin user, secret key, etc.)—see the [Paperless-ngx docs](https://docs.paperless-ngx.com/configuration/).
 3. Run `docker compose up -d`.
 4. Access at `http://<server-ip>:8010`.
 
 ---
 ## n8n
-*Workflow automation — self-hosted Zapier alternative.*
+*Workflow automation—self-hosted Zapier alternative.*
 
 n8n lets you build automated workflows that connect different services together. Think "when X happens, do Y." I use it behind the reverse proxy, so it's accessible via a subdomain with SSL.
 
@@ -189,9 +189,9 @@ Plausible is a lightweight, open-source analytics tool that doesn't use cookies 
 
 ---
 ## Uptime Kuma
-*Service monitoring dashboard — is everything still running?*
+*Service monitoring dashboard—is everything still running?*
 
-Uptime Kuma gives me a clean dashboard to monitor all my services. It pings each one on a schedule and alerts me if something goes down. LAN-only for now — I don't expose it externally.
+Uptime Kuma gives me a clean dashboard to monitor all my services. It pings each one on a schedule and alerts me if something goes down. LAN-only for now—I don't expose it externally.
 
 **Setup steps:**
 1. Use the compose file from the [repo](https://github.com/your-username/home-server) (`uptime-kuma-docker-compose.yml`).
@@ -212,7 +212,7 @@ Backrest provides a nice interface for managing backups. I have it set up to bac
 
 ---
 ## Changedetection
-*Website change monitoring — get alerted when a page updates.*
+*Website change monitoring—get alerted when a page updates.*
 
 Changedetection watches web pages for changes and notifies you when something is different. Uses a headless browser (Sockpuppetbrowser) to render JavaScript-heavy pages too.
 
@@ -225,7 +225,7 @@ Changedetection watches web pages for changes and notifies you when something is
 ## ConvertX
 *File conversion with a clean web UI.*
 
-ConvertX lets you convert files between formats right from your browser — documents, images, audio, video, you name it. Simple, fast, and runs locally so your files never leave your server.
+ConvertX lets you convert files between formats right from your browser—documents, images, audio, video, you name it. Simple, fast, and runs locally so your files never leave your server.
 
 **Setup steps:**
 1. Use the compose file from the [repo](https://github.com/your-username/home-server) (`convertx-docker-compose.yml`).
@@ -237,17 +237,17 @@ ConvertX lets you convert files between formats right from your browser — docu
 ## Tandoor
 *Recipe manager with meal planning.*
 
-Tandoor is a self-hosted recipe manager — import recipes from the web, organize them, plan meals, and generate shopping lists. Still getting this one fully configured, but the compose is ready to go.
+Tandoor is a self-hosted recipe manager—import recipes from the web, organize them, plan meals, and generate shopping lists. Still getting this one fully configured, but the compose is ready to go.
 
 **Setup steps:**
 1. Use the compose file from the [repo](https://github.com/your-username/home-server) (`tandoor-docker-compose.yml`).
-2. Create a `.env` file with your database credentials — see the [Tandoor docs](https://docs.tandoor.dev/).
+2. Create a `.env` file with your database credentials—see the [Tandoor docs](https://docs.tandoor.dev/).
 3. Run `docker compose up -d`.
 4. Access at `http://<server-ip>:8050`.
 
 ---
 ## Hypermind
-*Fun project — counts global instances of itself.*
+*Fun project—counts global instances of itself.*
 
 Hypermind is a small service that connects to a network of other Hypermind instances and counts how many are running worldwide. Just a fun little thing to have running. Uses host networking.
 
@@ -258,9 +258,9 @@ Hypermind is a small service that connects to a network of other Hypermind insta
 
 ---
 ## Syncthing
-*File sync across devices — like Dropbox, but yours.*
+*File sync across devices—like Dropbox, but yours.*
 
-Syncthing keeps folders in sync across multiple devices without needing a cloud service. I have it running on `horizon` as an always-on relay, syncing with my desktop and laptop. It just works — files show up on all devices within seconds.
+Syncthing keeps folders in sync across multiple devices without needing a cloud service. I have it running on `horizon` as an always-on relay, syncing with my desktop and laptop. It just works—files show up on all devices within seconds.
 
 **Setup steps:**
 1. Install: `sudo apt install syncthing`
@@ -271,7 +271,7 @@ Syncthing keeps folders in sync across multiple devices without needing a cloud 
 
 ---
 ## Tailscale
-*Mesh VPN — access your server from anywhere, no port forwarding needed.*
+*Mesh VPN—access your server from anywhere, no port forwarding needed.*
 
 Tailscale creates a secure, encrypted network between all your devices, no matter where they are. It's incredibly easy to set up and "just works." I use it to access my server, Home Assistant, and other services from anywhere.
 
@@ -287,7 +287,7 @@ Tailscale creates a secure, encrypted network between all your devices, no matte
 ## Pi-Hole *(retired)*
 *Network-wide ad and tracker blocker.*
 
-> **Note:** I've since switched to **AdGuard Home** running on my Home Assistant box (see [[Smart Home]]). Pi-Hole served me well, but AdGuard's integration with Home Assistant made the switch a no-brainer — it was stupid easy to set up as an add-on and I didn't see a reason to keep running a separate container for it.
+> **Note:** I've since switched to **AdGuard Home** running on my Home Assistant box (see [[Smart Home]]). Pi-Hole served me well, but AdGuard's integration with Home Assistant made the switch a no-brainer—it was stupid easy to set up as an add-on and I didn't see a reason to keep running a separate container for it.
 
 Pi-Hole blocks ads and trackers for your whole network by acting as a DNS sinkhole. Set it as your network's DNS server and it filters out known ad/tracker domains.
 
