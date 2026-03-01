@@ -18,7 +18,7 @@ proc     /proc     proc     defaults,hidepid=2     0     0
 Then remount /proc with `sudo mount -o remount /proc` for the change to take effect immediately.
 
 ### Setting a static IP
-Setting a static IP for your server is quite an extremely important step! I had 192.168.0.100 free, so I decided to allocate it to my server.
+Setting a static IP for your server is an extremely important step! It makes sure your server is always reachable at the same address on your network.
 
 **Via router configuration (Recommended)**
 Assign your server a static IP via your router (the most reliable way for home networks), you need to add your server's MAC address to the router's DHCP reservation or static lease table. This tells the router to always give your server the same IP address.
@@ -26,11 +26,11 @@ Assign your server a static IP via your router (the most reliable way for home n
 1. **Find your server's MAC address:**  
    On your server, run `ip link` or `ifconfig` and look for a line like `link/ether 00:11:22:33:44:55`. That's your server's MAC address.
 2. **Log in to your router's admin interface:**  
-   This is usually done by entering your router's IP (often `192.168.0.1`) into a web browser.
+   This is usually done by entering your router's IP (often `192.168.0.1` or `10.0.0.1`) into a web browser.
 3. **Locate the DHCP or LAN settings:**  
    Look for a section called "DHCP Reservation," "Static Leases," or similar.
 4. **Add a new reservation:**  
-   Enter your server's MAC address and the IP address you want to assign (e.g., `192.168.0.100`). Save or apply the changes.
+   Enter your server's MAC address and the IP address you want to assign (e.g., `10.0.0.20`). Save or apply the changes.
 5. **Reboot your server or renew its DHCP lease:**  
    This ensures it receives the new static IP from the router.
 
@@ -45,19 +45,21 @@ network:
   version: 2
   renderer: networkd     # network interface config manager
   ethernets:
-    enx000000001eb2:     # interface name
+    enx000000000000:     # interface name (run `ip link` to find yours)
       addresses:         # static IP
-        - 192.168.0.100/24
+        - 10.0.0.20/22
       nameservers:       # DNS
         addresses: [1.1.1.1, 1.0.0.1]
       routes:
         - to: default    # router address
-          via: 192.168.0.1
+          via: 10.0.0.1
 ```
 - based off available examples at netplan.io/examples
 
+*An example netplan config file is also available in the [repo](https://github.com/your-username/home-server).*
+
 ### Switching the default editor to nano
-If you're new to Linux, you might be confused as to how to navigate the default editor, Vim. Don't get me wrong; it's powerful, but it can be confusing if you haven't used it before. I recommend switching your default editor to nano, which is much more beginner-friendly.
+If you're new to Linux, you might be confused as to how to navigate the default editor, Vim (🤢). Don't get me wrong; it's powerful, but it can be confusing if you haven't used it before. I recommend switching your default editor to nano, which is much more beginner-friendly.
 
 To set nano as your default editor, run:
 ```
@@ -87,26 +89,38 @@ sudo ufw allow ssh
 ```
 
 Allow other common ports as needed:
-- **HTTP (web server):**
+- **HTTP & HTTPS (reverse proxy):**
   ```
   sudo ufw allow 80/tcp
-  ```
-- **HTTPS (secure web server):**
-  ```
   sudo ufw allow 443/tcp
   ```
-- **Jellyfin (default):**
+- **Jellyfin** (optional if using a reverse proxy)**:**
   ```
   sudo ufw allow 8096/tcp
   ```
-- **Minecraft (default):**
+- **Minecraft:**
   ```
   sudo ufw allow 25565/tcp
   ```
-- **Pi-Hole web UI:**
+- **Samba (file sharing):**
   ```
-  sudo ufw allow 80/tcp
+  sudo ufw allow 139/tcp
+  sudo ufw allow 445/tcp
   ```
+- **Syncthing:**
+  ```
+  sudo ufw allow 8384/tcp
+  ```
+
+You can also restrict access to certain IPs. For example, making Webmin only accessible over Tailscale:
+```
+sudo ufw allow from 100.0.0.0/8 to any port 10000 proto tcp
+```
+
+Or allowing Docker-internal traffic only from your Docker network:
+```
+sudo ufw allow from 172.23.0.0/16 to any port 8080 proto tcp
+```
 
 To see all current rules:
 ```
@@ -119,3 +133,56 @@ sudo ufw deny 25/tcp
 ```
 
 *Always double-check your rules before enabling UFW, especially if you're connected over SSH!*
+
+I also use **CrowdSec** alongside UFW for active threat detection and blocking — see [[Services and Tools#CrowdSec]].
+
+### Systemd Timers
+Systemd timers are a modern alternative to cron jobs for scheduling tasks. They're built into systemd (which Ubuntu uses), give you better logging, and can handle dependencies and failure recovery.
+
+I use timers for several automated tasks:
+
+| Timer | Frequency | What it does |
+|:---|:---|:---|
+| `paperless-backup.timer` | Daily | Automated Paperless-ngx data backup |
+| `crowdsec-hubupdate.timer` | Daily | Updates CrowdSec threat intelligence |
+| `certbot.timer` | ~2x daily | SSL certificate renewal checks |
+| `dailyaidecheck.timer` | Daily | AIDE file integrity check (intrusion detection) |
+| `chkrootkit.timer` | Daily | Rootkit detection scan |
+| `fstrim.timer` | Weekly | SSD TRIM maintenance |
+
+To create a timer, you need two files: a `.service` file (what to run) and a `.timer` file (when to run it). Here's a simple example:
+
+**`/etc/systemd/system/my-backup.service`**
+```
+[Unit]
+Description=My Backup Script
+
+[Service]
+Type=oneshot
+ExecStart=/path/to/your/backup-script.sh
+```
+
+**`/etc/systemd/system/my-backup.timer`**
+```
+[Unit]
+Description=Run my backup daily
+
+[Timer]
+OnCalendar=daily
+Persistent=true
+
+[Install]
+WantedBy=timers.target
+```
+
+Then enable and start the timer:
+```
+sudo systemctl enable --now my-backup.timer
+```
+
+To check when your timers last ran and when they'll run next:
+```
+systemctl list-timers
+```
+
+*I still use cron for a couple of things (DuckDNS updates and the daily git backup), but systemd timers are my go-to for anything new.*
